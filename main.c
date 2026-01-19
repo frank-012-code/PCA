@@ -26,39 +26,30 @@ int main() {
             case 1:
                 configurarZonas(zonas, &numZonas);
                 break;
-
             case 2:
                 ingresarLecturasActuales(zonas, numZonas);
                 break;
-
             case 3:
                 cargarHistoricoCSV("historial.csv", zonas, &numZonas);
                 break;
-
             case 4:
                 mostrarDatosActualesInteractivo(zonas, numZonas);
                 break;
-
             case 5:
                 predecirContaminacionInteractivo(zonas, numZonas);
                 break;
-
             case 6:
                 verificarAlertasInteractivo(zonas, numZonas);
                 break;
-
             case 7:
                 exportarReporte("reporte.txt", zonas, numZonas);
                 break;
-
             case 8:
                 guardarHistoricoCSV("historial.csv", zonas, numZonas);
                 break;
-
             case 0:
                 printf("Saliendo del programa.\n");
                 break;
-
             default:
                 printf("Opcion no valida.\n");
                 break;
