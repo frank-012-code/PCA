@@ -3,17 +3,14 @@
 
 #include <stdio.h>
 
-// ----------------------------
 // CONSTANTES
-// ----------------------------
+
 #define DIAS_HISTORICO 30
 #define MIN_ZONAS 5
 #define MAX_ZONAS 20
 #define MAX_NOMBRE_ZONA 64
 
-// ----------------------------
 // ESTRUCTURAS
-// ----------------------------
 
 // Estructura para contaminantes
 typedef struct {
@@ -51,9 +48,8 @@ typedef struct {
 // Variable global de limites
 extern const LimitesOMS LIMITES;
 
-// ----------------------------
 // PROTOTIPOS DE FUNCIONES
-// ----------------------------
+
 void leerCadena(char* buffer, int size);
 int validarEnteroConRango(int min, int max);
 float validarFloatConRango(float min, float max);

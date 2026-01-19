@@ -5,9 +5,8 @@
 
 const LimitesOMS LIMITES = {1000.0f, 40.0f, 200.0f, 15.0f};
 
-// ----------------------------------------------------
 // FUNCIONES GENERALES
-// ----------------------------------------------------
+
 void leerCadena(char* buffer, int size) {
     if (fgets(buffer, size, stdin) != NULL) {
         size_t len = strlen(buffer);
@@ -41,9 +40,8 @@ float validarFloatConRango(float min, float max) {
     }
 }
 
-// ----------------------------------------------------
 // CONFIGURAR ZONAS
-// ----------------------------------------------------
+
 void configurarZonas(Zona zonas[], int* numZonas) {
     printf("\n=== CONFIGURAR ZONAS DE MONITOREO ===\n");
 
@@ -77,9 +75,8 @@ void configurarZonas(Zona zonas[], int* numZonas) {
         printf("Zona %d: %s\n", i + 1, zonas[i].nombre);
 }
 
-// ----------------------------------------------------
 // INGRESAR LECTURAS
-// ----------------------------------------------------
+
 void ingresarLecturaPorZona(Zona* zona) {
     printf("\nZona: %s\n", zona->nombre);
     printf("CO2 (ppm): ");
@@ -128,16 +125,15 @@ void ingresarLecturasActuales(Zona zonas[], int numZonas) {
     guardarHistoricoCSV("historial.csv", zonas, numZonas);
 }
 
-// ----------------------------------------------------
 // MOSTRAR DATOS
-// ----------------------------------------------------
+
 void mostrarDatosActuales(const Zona zonas[], int numZonas) {
     for (int i = 0; i < numZonas; i++) {
         printf("\nZona: %s\n", zonas[i].nombre);
         printf("CO2: %.2f ppm | SO2: %.2f | NO2: %.2f | PM2.5: %.2f\n",
-               zonas[i].actual.co2, zonas[i].actual.so2, zonas[i].actual.no2, zonas[i].actual.pm25);
+                zonas[i].actual.co2, zonas[i].actual.so2, zonas[i].actual.no2, zonas[i].actual.pm25);
         printf("Clima: %.1f C, %.1f m/s, %.0f%% humedad\n",
-               zonas[i].clima.temperatura, zonas[i].clima.velocidadViento, zonas[i].clima.humedad);
+                zonas[i].clima.temperatura, zonas[i].clima.velocidadViento, zonas[i].clima.humedad);
     }
 }
 
@@ -165,9 +161,8 @@ void mostrarDatosActualesInteractivo(const Zona zonas[], int numZonas) {
     }
 }
 
-// ----------------------------------------------------
 // PREDICCION
-// ----------------------------------------------------
+
 void calcularPrediccion(Zona* zona) {
     float factor = 1.0;
     factor *= (1.0 + (zona->clima.humedad - 50.0) / 500.0);
@@ -210,9 +205,8 @@ void predecirContaminacionInteractivo(Zona zonas[], int numZonas) {
     }
 }
 
-// ----------------------------------------------------
 // ALERTAS
-// ----------------------------------------------------
+
 void mostrarAlertas(Zona* zona) {
     int alertas = 0;
     printf("\nZona: %s\n", zona->nombre);
@@ -247,9 +241,8 @@ void verificarAlertasInteractivo(Zona zonas[], int numZonas) {
     }
 }
 
-// ----------------------------------------------------
 // CSV Y REPORTES
-// ----------------------------------------------------
+
 void guardarHistoricoCSV(const char* nombreArchivo, Zona zonas[], int numZonas) {
     FILE* f = fopen(nombreArchivo, "w");
     if (!f) {
